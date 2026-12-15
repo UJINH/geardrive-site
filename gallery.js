@@ -1,6 +1,6 @@
 // Gallery folders are independent of the chapter reader.
 const collections = [
-  {key:'novel', preview:'assets/ep-4.webp', title:'Novel', folders:{covers:'Chapter Covers', interiors:'Interior Art'}},
+  {key:'novel', preview:'assets/art/covers/ep-4.webp', title:'Novel', folders:{covers:'Chapter Covers', interiors:'Interior Art'}},
   {key:'characters', preview:'assets/art/characters/jun-03.webp', previewPosition:'center 20%', title:'Character Concept Art', folders:{designs:'Character Designs', sheets:'Model Sheets'}},
   {key:'environments', preview:'assets/art/environments/rim-concept.webp', title:'Environment Art', folders:{locations:'Locations', studies:'Environment Studies'},
    intro:{title:{ko:'림 (Rim)',en:'The Rim'},
@@ -12,7 +12,7 @@ const collections = [
 ];
 const galleryWorks = [
   ...Array.from({length:31},(_,index)=>({
-    id:'cover-'+(index+1), collection:'novel', folder:'covers', chapter:index+1, src:'assets/ep-'+(index+1)+'.webp'
+    id:'cover-'+(index+1), collection:'novel', folder:'covers', chapter:index+1, src:'assets/art/covers/ep-'+(index+1)+'.webp'
   })),
   {id:'main-illustration', collection:'illustrations', folder:'keyart', title:{ko:'메인 일러스트',en:'Key Art'}, src:'assets/art/main-illustration.webp'},
   ...[
