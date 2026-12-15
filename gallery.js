@@ -17,12 +17,12 @@ const galleryWorks = [
   {id:'main-illustration', collection:'illustrations', folder:'keyart', title:{ko:'메인 일러스트',en:'Key Art'}, src:'assets/art/main-illustration.webp'},
   ...[
     ['jun-03','designs','준 단독샷','Jun, solo shot'],
-    ['setting-solo','designs','세즈 단독 삽화','Sez, solo illustration'],
+    ['seze-vaien-solo','designs','세즈 단독 삽화','Seze, solo illustration'],
     ['jun','sheets','준 (June)','Jun'],
     ['jun-02','sheets','준 장비 설정','Jun, gear sheet'],
-    ['sez','sheets','세즈 바이엔 (Sez Viyen)','Sez Viyen'],
-    ['sez-02','sheets','세즈 장비 설정','Sez, gear sheet'],
-    ['sez-03','sheets','세즈 초기 설정','Sez, early sketches'],
+    ['seze-vaien','sheets','세즈 바이엔 (Seze Vaien)','Seze Vaien'],
+    ['seze-vaien-02','sheets','세즈 장비 설정','Seze, gear sheet'],
+    ['seze-vaien-03','sheets','세즈 초기 설정','Seze, early sketches'],
     ['leviathan','sheets','레비아탄 (Leviathan)','Leviathan'],
     ['leviathan-02','sheets','레비아탄 설정','Leviathan, design sheet']
   ].map(([id,folder,ko,en])=>({id:'char-'+id, collection:'characters', folder, title:{ko,en}, src:'assets/art/characters/'+id+'.webp'})),
@@ -74,6 +74,6 @@ function galleryPage(route){
     ? `<div class="filters" aria-label="Subcategories">${filters}</div>`
     : `<p class="sectionnote">${tr('다른 아트 분류에 속하지 않는 작업을 모아 둔 곳입니다.','Artwork outside the other collections.')}</p>`;
   const intro=collection.intro?`<div class="art-intro"><div class="section-label">${tr('소개','About')}</div><h2>${collection.intro.title[lang]}</h2><p>${collection.intro.text[lang]}</p></div>`:'';
-  const tiles=works.map(work=>`<button class="art-tile" data-work="${work.id}"><img loading="lazy" draggable="false" alt="" src="${work.src}"><span>${workName(work)}</span></button>`).join('');
+  const tiles=works.map(work=>`<button class="art-tile" data-work="${work.id}" aria-label="${workName(work)}"><img loading="lazy" draggable="false" alt="" src="${work.src}">${collection.key==='novel'?`<span>${workName(work)}</span>`:''}</button>`).join('');
   return `<section class="frame page gallery"><a class="smallnav all" href="${url('art')}">Art Archive</a><div class="sectionhead"><h1>${collection.title}</h1></div>${intro}${controls}${tiles?'<div class="art-grid">'+tiles+'</div>':'<p class="sectionnote">'+tr('아직 등록된 작품이 없습니다.','No works published yet.')+'</p>'}</section>`;
 }
