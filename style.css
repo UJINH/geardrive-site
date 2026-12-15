@@ -290,3 +290,12 @@ a.game-card:hover h2{color:var(--highlight)}
   .collection-locked::before{content:"";grid-area:1/1/3/2;width:76px;height:76px;background:#202222 var(--preview-image) center / cover no-repeat}
   .collection-locked strong{align-self:end;font-size:18px}
 }
+
+/* ---- Keep 16:9 key art uncropped ---- */
+.art-feature{aspect-ratio:16/9}
+@media (min-width:721px){
+  .rail-page.art-panels{align-items:stretch}
+  .rail-page.art-panels .art-panel{height:auto}
+  .rail-page.art-panels .art-panel:nth-child(2){aspect-ratio:16/9}
+  .rail-page.art-panels .art-panel img{position:absolute;inset:0}
+}
