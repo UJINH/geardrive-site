@@ -82,9 +82,9 @@ function homeArt(){
    {title:'Chapter Covers', path:'novel/covers', image:artSrc(4)},
    {title:'Key Art', path:'illustrations/keyart', image:collections.find(item=>item.key==='illustrations').preview},
    ...collections.filter(item=>!['novel','illustrations'].includes(item.key))
-     .map(item=>({title:item.title, path:item.key, image:item.preview}))
+     .map(item=>({title:item.title, path:item.key, image:item.preview, locked:item.locked}))
  ];
- const tiles=panels.map(panel=>`<a class="art-panel" href="${url('art',panel.path)}"><img loading="lazy" src="${panel.image}" alt=""><span class="art-caption">${panel.title}</span></a>`).join('');
+ const tiles=panels.map(panel=>panel.locked?`<div class="art-panel locked" aria-disabled="true"><img loading="lazy" src="${panel.image}" alt=""><span class="art-caption">${icon('lock')} ${panel.title}</span></div>`:`<a class="art-panel" href="${url('art',panel.path)}"><img loading="lazy" src="${panel.image}" alt=""${panel.path==='illustrations/keyart'?' style="object-position:center"':''}><span class="art-caption">${panel.title}</span></a>`).join('');
  return `<section class="frame home-collection"><div class="sectionhead"><h2>Art</h2><div class="side"><a href="${url('art')}">${tr('전체 보기','View all')}</a></div></div>${rail('Art', '<div class="art-panels">'+tiles+'</div>')}</section>`;
 }
 
@@ -94,24 +94,24 @@ function media(item, cls=''){
  if (video) return '<video class="'+cls+'" src="'+esc(video)+'" '+(poster?'poster="'+esc(poster)+'" ':'')+'autoplay muted loop playsinline preload="metadata"></video>';
  return '<img class="'+cls+'" loading="lazy" src="'+esc(poster)+'" alt="">';
 }
-function gearvoltPage(){
+function gearboltPage(){
  const paras=t=>String(t||'').split(/\n\s*\n/).filter(x=>x.trim()).map(x=>'<p>'+esc(x).replace(/\n/g,'<br>')+'</p>').join('');
  const features=gv.features.map(f=>`<li><strong>${esc(pick(f,'title'))}</strong><span>${esc(pick(f,'text'))}</span></li>`).join('');
  const clips=gv.clips.map(c=>`<figure class="gv-clip">${media(c)}${!c.video?'<span class="gv-soon">'+icon('play')+tr('영상 준비 중','Clip coming soon')+'</span>':''}<figcaption>${esc(pick(c,'caption'))}</figcaption></figure>`).join('');
  const art=gv.art.map((a,i)=>`<button class="art-tile" data-gv="${i}"><img loading="lazy" draggable="false" alt="" src="${esc(a.image)}"><span>${esc(pick(a,'caption'))}</span></button>`).join('');
  const links=(gv.links||[]).filter(l=>l.url).map((l,i)=>`<a class="${i?'quiet':'cta'}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('');
- return `<section class="gv-hero">${media({video:gv.key_video, poster:gv.key_art},'gv-hero-media')}<div class="gv-hero-copy"><div class="section-label">GEARDRIVE SPIN-OFF · ${esc(pick(gv,'status'))}</div><h1>GEARVOLT</h1><p class="tagline">${esc(pick(gv,'tagline'))}</p>${links?'<div class="hero-actions">'+links+'</div>':''}</div></section>
- <section class="frame page gearvolt"><a class="smallnav all" href="${url('games')}">Games</a><div class="gv-about"><div class="section-label">About</div><div class="gv-desc">${paras(pick(gv,'description'))}</div>${features?'<ul class="gv-features">'+features+'</ul>':''}</div>
+ return `<section class="gv-hero">${media({video:gv.key_video, poster:gv.key_art},'gv-hero-media')}<div class="gv-hero-copy"><div class="section-label">GEARDRIVE SPIN-OFF · ${esc(pick(gv,'status'))}</div><h1>GEARBOLT</h1><p class="tagline">${esc(pick(gv,'tagline'))}</p>${links?'<div class="hero-actions">'+links+'</div>':''}</div></section>
+ <section class="frame page gearbolt"><a class="smallnav all" href="${url('games')}">Games</a><div class="gv-about"><div class="section-label">About</div><div class="gv-desc">${paras(pick(gv,'description'))}</div>${features?'<ul class="gv-features">'+features+'</ul>':''}</div>
  ${clips?'<div class="sectionhead"><h2>'+tr('플레이 영상','Clips')+'</h2></div><div class="gv-clips">'+clips+'</div>':''}
  ${art?'<div class="sectionhead"><h2>'+tr('아트','Art')+'</h2></div><div class="art-grid">'+art+'</div>':''}</section>`;
 }
 
 function gamesPage(sub){
- if (sub==='gearvolt') return gearvoltPage();
+ if (sub==='gearbolt') return gearboltPage();
  const gdImg = site.geardrive_game_image || 'assets/drop-forge.webp';
  const card = (href, img, title, note, locked) => (locked?'<div class="game-card locked">':'<a class="game-card" href="'+href+'">')+'<div class="game-art"><img loading="lazy" draggable="false" alt="" src="'+esc(img)+'">'+(locked?'<span class="release-label locked">'+icon('lock')+' Locked</span>':'')+'</div><div class="game-copy"><h2>'+title+'</h2><p>'+esc(note)+'</p>'+(locked?'':'<span class="all">'+tr('자세히 보기','Learn more')+'</span>')+'</div>'+(locked?'</div>':'</a>');
  return '<section class="frame page games"><div class="section-label">JINN Studio</div><div class="sectionhead"><h1>Games</h1></div><div class="game-list">'
-  + card(url('games','gearvolt'), gv.key_art, 'GEARVOLT', pick(gv,'tagline'), false)
+  + card(url('games','gearbolt'), gv.key_art, 'GEARBOLT', pick(gv,'tagline'), false)
   + card('', gdImg, 'GEARDRIVE', pick(site,'geardrive_game_note') || tr('기어드라이브 게임은 아직 공개 전입니다.','The GEARDRIVE game has not been announced yet.'), true)
   + '</div></section>';
 }
@@ -232,10 +232,10 @@ function simple(){
  const contacts=page==='contact'?'<div class="contacts contact-list">'+contactLinks(['mail','instagram'])+'</div>':'';
  return '<section class="frame page simple"><div class="section-label">'+(page==='contact'?'JINN Studio':'GEARDRIVE')+'</div><h1>'+label(page)+'</h1><p>'+info[page]+'</p>'+contacts+'</section>';
 }
-function render(){unbindRails();const parts=location.hash.slice(1).split('/');lang=parts[0]==='en'?'en':'ko';artRoute=galleryRoute(parts);page=parts[1]==='studio'?'contact':parts[1]==='game'?'games':Object.hasOwn(names,parts[1])||parts[1]==='read'?parts[1]:'home';ep=/^(0|[1-9]\d?)$/.test(parts[2])&&+parts[2]<=31?+parts[2]:0;gameSub=page==='games'&&parts[2]==='gearvolt'?'gearvolt':'';const id=++revision;if(light.open)light.close();document.documentElement.lang=lang;document.title=(page==='home'?'':(page==='read'?titles[lang][ep]:label(page))+' · ')+'GEARDRIVE';shell();if(page==='read')reader(id);else main.innerHTML=page==='home'?home():page==='art'?galleryPage(artRoute):page==='games'?gamesPage(gameSub):page==='novel'?archive():simple();if(page==='home')bindHomeRails();if(page==='art'&&!artRoute.collection)bindArtPreviews();window.scrollTo({top:0,behavior:'instant'});const hero=main.querySelector('.hero');if(hero&&matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){hero.onpointermove=e=>{const box=hero.getBoundingClientRect();hero.style.setProperty('--mx',((e.clientX-box.left)/box.width-.5)*10+'px');hero.style.setProperty('--my',((e.clientY-box.top)/box.height-.5)*6+'px')};hero.onpointerleave=()=>{hero.style.removeProperty('--mx');hero.style.removeProperty('--my')}}}
+function render(){unbindRails();const parts=location.hash.slice(1).split('/');lang=parts[0]==='en'?'en':'ko';artRoute=galleryRoute(parts);page=parts[1]==='studio'?'contact':parts[1]==='game'?'games':Object.hasOwn(names,parts[1])||parts[1]==='read'?parts[1]:'home';ep=/^(0|[1-9]\d?)$/.test(parts[2])&&+parts[2]<=31?+parts[2]:0;gameSub=page==='games'&&parts[2]==='gearbolt'?'gearbolt':'';const id=++revision;if(light.open)light.close();document.documentElement.lang=lang;document.title=(page==='home'?'':(page==='read'?titles[lang][ep]:label(page))+' · ')+'GEARDRIVE';shell();if(page==='read')reader(id);else main.innerHTML=page==='home'?home():page==='art'?galleryPage(artRoute):page==='games'?gamesPage(gameSub):page==='novel'?archive():simple();if(page==='home')bindHomeRails();if(page==='art'&&!artRoute.collection)bindArtPreviews();window.scrollTo({top:0,behavior:'instant'});const hero=main.querySelector('.hero');if(hero&&matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){hero.onpointermove=e=>{const box=hero.getBoundingClientRect();hero.style.setProperty('--mx',((e.clientX-box.left)/box.width-.5)*10+'px');hero.style.setProperty('--my',((e.clientY-box.top)/box.height-.5)*6+'px')};hero.onpointerleave=()=>{hero.style.removeProperty('--mx');hero.style.removeProperty('--my')}}}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-work],[data-gv],[data-contact],[data-shelf],#retry');if(!a)return;if(a.hasAttribute('data-shelf')){e.preventDefault();document.querySelector('#home-sections').scrollIntoView();return}if(a.id==='retry'){reader(++revision);return}const image=document.querySelector('#large');if(a.dataset.gv){const work=gv.art[+a.dataset.gv];if(!work)return;image.src=work.image;image.alt=pick(work,'caption');image.hidden=false;document.querySelector('#caption').textContent=image.alt}else if(a.dataset.work){const work=galleryWorks.find(w=>w.id===a.dataset.work);if(!work)return;image.src=work.src;image.alt=workName(work);image.hidden=false;document.querySelector('#caption').textContent=image.alt}else{image.hidden=true;document.querySelector('#caption').textContent=a.dataset.contact==='mail'?tr('문의 이메일 주소를 준비 중입니다.','Contact email coming soon.'):tr('인스타그램 계정 연결을 준비 중입니다.','Instagram link coming soon.')}light.showModal()});
 document.querySelector('#close').onclick=()=>light.close();light.onclick=e=>{if(e.target===light)light.close()};
 document.addEventListener('pointerdown',event=>{if(!header.contains(event.target)&&header.querySelector('.menu[aria-expanded="true"]'))header.querySelector('.menu').click()});
 document.addEventListener('copy',e=>{if(e.target.closest?.('.prose'))e.preventDefault()});document.addEventListener('contextmenu',e=>{if(e.target.closest('.prose,img'))e.preventDefault()});window.addEventListener('hashchange',render);
 async function loadJSON(path){try{const r=await fetch(path,{cache:'no-cache'});if(r.ok)return await r.json()}catch{}return null}
-Promise.all([loadJSON('content/site.json'),loadJSON('content/gearvolt.json')]).then(([s,g])=>{site=s||{};gv=Object.assign(gv,g||{});for(const k of ['art','clips','features','links'])if(!Array.isArray(gv[k]))gv[k]=[];render()});
+Promise.all([loadJSON('content/site.json'),loadJSON('content/gearbolt.json')]).then(([s,g])=>{site=s||{};gv=Object.assign(gv,g||{});for(const k of ['art','clips','features','links'])if(!Array.isArray(gv[k]))gv[k]=[];render()});

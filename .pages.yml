@@ -4,10 +4,10 @@ media:
   output: assets/uploads
 
 content:
-  - name: gearvolt
-    label: Games · 기어볼트 (Gearvolt)
+  - name: gearbolt
+    label: Games · 기어볼트 (Gearbolt)
     type: file
-    path: content/gearvolt.json
+    path: content/gearbolt.json
     fields:
       - { name: status_ko, label: "상태 (한국어)", type: string }
       - { name: status_en, label: "상태 (영어)", type: string }
