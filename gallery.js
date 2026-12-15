@@ -23,8 +23,7 @@ const galleryWorks = [
     ['seze-vaien','sheets','세즈 바이엔 (Seze Vaien)','Seze Vaien'],
     ['seze-vaien-02','sheets','세즈 장비 설정','Seze, gear sheet'],
     ['seze-vaien-03','sheets','세즈 초기 설정','Seze, early sketches'],
-    ['leviathan','sheets','레비아탄 (Leviathan)','Leviathan'],
-    ['leviathan-02','sheets','레비아탄 설정','Leviathan, design sheet']
+    ['leviathan','sheets','레비아탄 (Leviathan)','Leviathan']
   ].map(([id,folder,ko,en])=>({id:'char-'+id, collection:'characters', folder, title:{ko,en}, src:'assets/art/characters/'+id+'.webp'})),
   {id:'rim-concept', collection:'environments', folder:'locations', title:{ko:'림 컨셉',en:'The Rim, concept'}, src:'assets/art/environments/rim-concept.webp'},
   {id:'rim-intro', collection:'environments', folder:'locations', title:{ko:'림 소개 카드',en:'The Rim, intro card'}, src:'assets/art/environments/rim-intro-en.webp'}
