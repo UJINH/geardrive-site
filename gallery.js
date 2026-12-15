@@ -1,11 +1,11 @@
 // Gallery folders are independent of the chapter reader.
 const collections = [
-  {key:'novel', preview:'assets/ep-1.webp', title:'Novel', folders:{covers:'Chapter Covers', interiors:'Interior Art'}},
-  {key:'characters', preview:'assets/ep-4.webp', title:'Character Concept Art', folders:{designs:'Character Designs', sheets:'Model Sheets'}},
-  {key:'environments', preview:'assets/ep-13.webp', title:'Environment Art', folders:{locations:'Locations', studies:'Environment Studies'},
+  {key:'novel', preview:'assets/ep-4.webp', title:'Novel', folders:{covers:'Chapter Covers', interiors:'Interior Art'}},
+  {key:'characters', preview:'assets/art/characters/jun-03.webp', previewPosition:'center 20%', title:'Character Concept Art', folders:{designs:'Character Designs', sheets:'Model Sheets'}},
+  {key:'environments', preview:'assets/art/environments/rim-concept.webp', title:'Environment Art', folders:{locations:'Locations', studies:'Environment Studies'},
    intro:{title:{ko:'림 (Rim)',en:'The Rim'},
-     text:{ko:'가운데가 지워진 죽은 수도, 그 서쪽 가장자리에 붙은 도시. 어느 나라 지도에서도 국경 밖으로 남은 곳이자 준이 태어나 자란 곳이다. 조밀한 건물 사이로 고스트런 러너들이 지붕을 달리고, 재의 회랑에서 흘러온 미세 방전이 밤공기 속에서 별가루처럼 반짝인다. 아르카의 귀족들은 성환의 분노가 닿은 곳이라며 이곳에 발을 들이지 않는다.',
-           en:'A city clinging to the western edge of the dead capital, whose center has been erased. It lies outside the borders on every nation’s map, and it is where Jun was born and raised. Ghost Run racers sprint across its crowded rooftops, and motes of discharge drifting in from the Ash Corridor sparkle like stardust in the night air. The nobles of Arka refuse to set foot here, saying it was touched by the Ring’s Wrath.'}}},
+     text:{ko:'42년 전 무너진 수도의 외곽에 다시 세워진 무국적 도시. 아르카와 카르단 사이에 있지만 어느 쪽의 통치도 받지 않는다. 낡은 건물과 개조한 기계가 얽힌 미로 속에서, 사람들은 어느 나라의 보호도 없이 살아간다. 준이 태어나 자란 곳이다.',
+           en:'A stateless city rebuilt on the outskirts of a capital destroyed 42 years ago. Between Arka and Kardan, but ruled by neither. A maze of old buildings and modified machinery, where people survive without a nation’s protection. It is where Jun was born and raised.'}}},
   {key:'illustrations', preview:'assets/art/main-illustration.webp', previewPosition:'center', title:'Illustration', folders:{keyart:'Key Art', sketches:'Sketches'}},
   {key:'music', preview:'assets/art/locked.svg', title:'Music', locked:true, folders:{soundtrack:'Soundtrack', demos:'Demos'}},
   {key:'other', preview:'assets/art/locked.svg', title:'Other', summary:'Additional artwork', locked:true, folders:{}}
@@ -15,7 +15,19 @@ const galleryWorks = [
     id:'cover-'+(index+1), collection:'novel', folder:'covers', chapter:index+1, src:'assets/ep-'+(index+1)+'.webp'
   })),
   {id:'main-illustration', collection:'illustrations', folder:'keyart', title:{ko:'메인 일러스트',en:'Key Art'}, src:'assets/art/main-illustration.webp'},
-  ...(typeof extraWorks!=='undefined'?extraWorks:[])
+  ...[
+    ['jun-03','designs','준 단독샷','Jun, solo shot'],
+    ['setting-solo','designs','세즈 단독 삽화','Sez, solo illustration'],
+    ['jun','sheets','준 (June)','Jun'],
+    ['jun-02','sheets','준 장비 설정','Jun, gear sheet'],
+    ['sez','sheets','세즈 바이엔 (Sez Viyen)','Sez Viyen'],
+    ['sez-02','sheets','세즈 장비 설정','Sez, gear sheet'],
+    ['sez-03','sheets','세즈 초기 설정','Sez, early sketches'],
+    ['leviathan','sheets','레비아탄 (Leviathan)','Leviathan'],
+    ['leviathan-02','sheets','레비아탄 설정','Leviathan, design sheet']
+  ].map(([id,folder,ko,en])=>({id:'char-'+id, collection:'characters', folder, title:{ko,en}, src:'assets/art/characters/'+id+'.webp'})),
+  {id:'rim-concept', collection:'environments', folder:'locations', title:{ko:'림 컨셉',en:'The Rim, concept'}, src:'assets/art/environments/rim-concept.webp'},
+  {id:'rim-intro', collection:'environments', folder:'locations', title:{ko:'림 소개 카드',en:'The Rim, intro card'}, src:'assets/art/environments/rim-intro-en.webp'}
 ];
 function galleryRoute(parts){
   const collection=collections.find(item=>item.key===parts[2] && !item.locked);
