@@ -74,6 +74,6 @@ function galleryPage(route){
     ? `<div class="filters" aria-label="Subcategories">${filters}</div>`
     : `<p class="sectionnote">${tr('다른 아트 분류에 속하지 않는 작업을 모아 둔 곳입니다.','Artwork outside the other collections.')}</p>`;
   const intro=collection.intro?`<div class="art-intro"><div class="section-label">${tr('소개','About')}</div><h2>${collection.intro.title[lang]}</h2><p>${collection.intro.text[lang]}</p></div>`:'';
-  const tiles=works.map(work=>`<button class="art-tile" data-work="${work.id}" aria-label="${workName(work)}"><img loading="lazy" draggable="false" alt="" src="${work.src}">${collection.key==='novel'?`<span>${workName(work)}</span>`:''}</button>`).join('');
+  const tiles=works.map(work=>`<button class="art-tile" data-work="${work.id}" aria-label="${collection.title}"><img loading="lazy" draggable="false" alt="" src="${work.src}"></button>`).join('');
   return `<section class="frame page gallery"><a class="smallnav all" href="${url('art')}">Art Archive</a><div class="sectionhead"><h1>${collection.title}</h1></div>${intro}${controls}${tiles?'<div class="art-grid">'+tiles+'</div>':'<p class="sectionnote">'+tr('아직 등록된 작품이 없습니다.','No works published yet.')+'</p>'}</section>`;
 }
