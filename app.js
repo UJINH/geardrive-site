@@ -97,13 +97,15 @@ function media(item, cls=''){
 function gearboltPage(){
  const paras=t=>String(t||'').split(/\n\s*\n/).filter(x=>x.trim()).map(x=>'<p>'+esc(x).replace(/\n/g,'<br>')+'</p>').join('');
  const features=gv.features.map(f=>`<li><strong>${esc(pick(f,'title'))}</strong><span>${esc(pick(f,'text'))}</span></li>`).join('');
- const clips=gv.clips.map(c=>`<figure class="gv-clip">${media(c)}${!c.video?'<span class="gv-soon">'+icon('play')+tr('영상 준비 중','Clip coming soon')+'</span>':''}<figcaption>${esc(pick(c,'caption'))}</figcaption></figure>`).join('');
- const art=gv.art.map((a,i)=>`<button class="art-tile" data-gv="${i}"><img loading="lazy" draggable="false" alt="" src="${esc(a.image)}"><span>${esc(pick(a,'caption'))}</span></button>`).join('');
+ const clips=gv.clips.map(c=>`<figure class="gv-clip">${media(c)}${!c.video?'<span class="gv-soon">'+icon('play')+tr('영상 준비 중','Clip coming soon')+'</span>':''}${pick(c,'caption')?`<figcaption>${esc(pick(c,'caption'))}</figcaption>`:''}</figure>`).join('');
+ const art=gv.art.map((a,i)=>`<button class="art-tile" data-gv="${i}"><img loading="lazy" draggable="false" alt="" src="${esc(a.image)}">${pick(a,'caption')?`<span>${esc(pick(a,'caption'))}</span>`:''}</button>`).join('');
  const links=(gv.links||[]).filter(l=>l.url).map((l,i)=>`<a class="${i?'quiet':'cta'}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('');
  return `<section class="gv-hero">${media({video:gv.key_video, poster:gv.key_art},'gv-hero-media')}<div class="gv-hero-copy"><div class="section-label">GEARDRIVE SPIN-OFF · ${esc(pick(gv,'status'))}</div><h1>GEARBOLT</h1><p class="tagline">${esc(pick(gv,'tagline'))}</p>${links?'<div class="hero-actions">'+links+'</div>':''}</div></section>
  <section class="frame page gearbolt"><a class="smallnav all" href="${url('games')}">Games</a><div class="gv-about"><div class="section-label">About</div><div class="gv-desc">${paras(pick(gv,'description'))}</div>${features?'<ul class="gv-features">'+features+'</ul>':''}</div>
- ${clips?'<div class="sectionhead"><h2>'+tr('플레이 영상','Clips')+'</h2></div><div class="gv-clips">'+clips+'</div>':''}
- ${art?'<div class="sectionhead"><h2>'+tr('아트','Art')+'</h2></div><div class="art-grid">'+art+'</div>':''}</section>`;
+ ${gv.nations_image?'<div class="sectionhead"><h2>'+tr('네 개의 나라','Four Nations')+'</h2></div><div class="gv-nations"><img loading="lazy" draggable="false" alt="ARKA, KARDAN, RIM, NORR" src="'+esc(gv.nations_image)+'"></div>':''}
+ ${gv.trailer?'<div class="sectionhead"><h2>'+tr('트레일러','Trailer')+'</h2></div><div class="gv-trailer"><video src="'+esc(gv.trailer)+'" '+(gv.trailer_poster?'poster="'+esc(gv.trailer_poster)+'" ':'')+'controls playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture></video></div>':''}
+ ${clips?'<div class="sectionhead"><h2>'+tr('플레이 영상','Gameplay')+'</h2></div><div class="gv-clips">'+clips+'</div>':''}
+ ${art?'<div class="sectionhead"><h2>'+tr('스크린샷','Screenshots')+'</h2></div><div class="art-grid gv-shots">'+art+'</div>':''}</section>`;
 }
 
 function gamesPage(sub){
@@ -111,7 +113,7 @@ function gamesPage(sub){
  const gdImg = site.geardrive_game_image || 'assets/drop-forge.webp';
  const card = (href, img, title, note, locked) => (locked?'<div class="game-card locked">':'<a class="game-card" href="'+href+'">')+'<div class="game-art"><img loading="lazy" draggable="false" alt="" src="'+esc(img)+'">'+(locked?'<span class="release-label locked">'+icon('lock')+' Locked</span>':'')+'</div><div class="game-copy"><h2>'+title+'</h2><p>'+esc(note)+'</p>'+(locked?'':'<span class="all">'+tr('자세히 보기','Learn more')+'</span>')+'</div>'+(locked?'</div>':'</a>');
  return '<section class="frame page games"><div class="section-label">JINN Studio</div><div class="sectionhead"><h1>Games</h1></div><div class="game-list">'
-  + card(url('games','gearbolt'), gv.key_art, 'GEARBOLT', pick(gv,'tagline'), false)
+  + card(url('games','gearbolt'), gv.key_art, 'GEARBOLT', pick(gv,'tagline'), false).replace(/<img [^>]*>/, media({video:gv.key_video, poster:gv.key_art}))
   + card('', gdImg, 'GEARDRIVE', pick(site,'geardrive_game_note') || tr('기어드라이브 게임은 아직 공개 전입니다.','The GEARDRIVE game has not been announced yet.'), true)
   + '</div></section>';
 }

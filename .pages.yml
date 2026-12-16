@@ -18,6 +18,12 @@ content:
         label: "대표 영상 (mp4/webm/gif, 있으면 대표 이미지 대신 재생)"
         type: file
         options: { extensions: [mp4, webm, gif] }
+      - { name: nations_image, label: "네 나라 카드 이미지", type: image }
+      - name: trailer
+        label: "트레일러 영상 (소리 있음, 눌러서 재생)"
+        type: file
+        options: { extensions: [mp4, webm] }
+      - { name: trailer_poster, label: "트레일러 미리보기 그림", type: image }
       - { name: description_ko, label: "게임 설명 (한국어)", type: text }
       - { name: description_en, label: "게임 설명 (영어)", type: text }
       - name: features

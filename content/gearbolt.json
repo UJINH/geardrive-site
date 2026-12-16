@@ -1,29 +1,103 @@
 {
   "status_ko": "개발 중",
   "status_en": "In development",
-  "tagline_ko": "기어드라이브 세계관에서 태어난 새 게임",
-  "tagline_en": "A new game born from the world of GEARDRIVE",
-  "key_art": "assets/gearbolt/key-art.svg",
-  "key_video": "",
-  "description_ko": "여기에 기어볼트 게임 소개를 적어 주세요.\n\n빈 줄을 한 번 넣으면 문단이 나뉩니다.",
-  "description_en": "Write the GEARBOLT game description here.\n\nLeave a blank line to start a new paragraph.",
+  "tagline_ko": "기어드라이브 세계관에서 태어난 카드 포격 전략 게임",
+  "tagline_en": "A card-and-artillery strategy game from the world of GEARDRIVE",
+  "key_art": "assets/gearbolt/hero-loop-poster.webp",
+  "key_video": "assets/gearbolt/hero-loop.mp4",
+  "description_ko": "네 개의 나라, 네 가지 싸움 방식. 카드를 골라 빈 땅에 건물을 세우고, 바퀴로 각도를 맞추고 힘을 모아 적의 왕국에 포탄을 날립니다.\n\n같은 카드를 다시 고르면 건물이 강해지고, 아홉 라운드마다 찾아오는 성환의 대맥동에서 왕국을 크게 바꿀 징표를 고릅니다. 마지막에는 포탄 한 발 뒤에 왕국 전체가 서 있습니다.",
+  "description_en": "Four nations. Four ways to fight. Pick a card, build on open ground, then set your angle with the wheel and hold for power to fire on the enemy kingdom.\n\nPick the same card again to level it up, and every ninth round the Great Pulse lets you choose a sigil that greatly empowers your kingdom. In the end, a whole kingdom stands behind a single shell.",
   "features": [
-    {"title_ko": "특징 1", "title_en": "Feature 1", "text_ko": "게임의 핵심 재미를 한두 줄로 적어 주세요.", "text_en": "Describe a core feature in a line or two."},
-    {"title_ko": "특징 2", "title_en": "Feature 2", "text_ko": "두 번째 특징을 적어 주세요.", "text_en": "Describe the second feature."},
-    {"title_ko": "특징 3", "title_en": "Feature 3", "text_ko": "세 번째 특징을 적어 주세요.", "text_en": "Describe the third feature."}
+    {
+      "title_ko": "건설",
+      "title_en": "Build",
+      "text_ko": "카드를 골라 빈 땅에 끌어다 놓으면 건물이 섭니다. 어떤 건물을 세우느냐가 싸움 방식을 정합니다.",
+      "text_en": "Pick a card and drag it onto open ground. The buildings you raise power the way you fight."
+    },
+    {
+      "title_ko": "조준과 포격",
+      "title_en": "Aim & Fire",
+      "text_ko": "바퀴로 각도를 맞추고, 길게 눌러 힘을 모아 적의 왕국을 노립니다.",
+      "text_en": "Angle with the wheel and hold for power. One shot at their kingdom, then they fire back."
+    },
+    {
+      "title_ko": "성환의 대맥동",
+      "title_en": "The Great Pulse",
+      "text_ko": "아홉 라운드마다 왕국을 크게 강하게 만드는 징표 하나를 고릅니다.",
+      "text_en": "Every ninth round, choose a sigil that greatly empowers your kingdom."
+    },
+    {
+      "title_ko": "네 개의 나라",
+      "title_en": "Four Nations",
+      "text_ko": "축복과 관문의 아르카, 황금과 화력의 카르단, 움직이는 기지와 군단의 림. 노르는 곧 공개됩니다.",
+      "text_en": "Arka with blessings and gates, Kardan with gold and firepower, the Rim with a moving base and a swarm. Norr is coming later."
+    }
   ],
   "clips": [
-    {"video": "", "poster": "assets/gearbolt/clip-1.svg", "caption_ko": "플레이 영상 1", "caption_en": "Gameplay clip 1"},
-    {"video": "", "poster": "assets/gearbolt/clip-2.svg", "caption_ko": "플레이 영상 2", "caption_en": "Gameplay clip 2"},
-    {"video": "", "poster": "assets/gearbolt/clip-3.svg", "caption_ko": "플레이 영상 3", "caption_en": "Gameplay clip 3"}
+    {
+      "video": "assets/gearbolt/clip-aim-fire.mp4",
+      "poster": "assets/gearbolt/clip-aim-fire-poster.webp",
+      "caption_ko": "",
+      "caption_en": ""
+    },
+    {
+      "video": "assets/gearbolt/clip-votive-gates.mp4",
+      "poster": "assets/gearbolt/clip-votive-gates-poster.webp",
+      "caption_ko": "",
+      "caption_en": ""
+    },
+    {
+      "video": "assets/gearbolt/clip-firepower.mp4",
+      "poster": "assets/gearbolt/clip-firepower-poster.webp",
+      "caption_ko": "",
+      "caption_en": ""
+    },
+    {
+      "video": "assets/gearbolt/clip-one-shell.mp4",
+      "poster": "assets/gearbolt/clip-one-shell-poster.webp",
+      "caption_ko": "",
+      "caption_en": ""
+    }
   ],
   "art": [
-    {"image": "assets/gearbolt/art-1.svg", "caption_ko": "아트 1", "caption_en": "Art 1"},
-    {"image": "assets/gearbolt/art-2.svg", "caption_ko": "아트 2", "caption_en": "Art 2"},
-    {"image": "assets/gearbolt/art-3.svg", "caption_ko": "아트 3", "caption_en": "Art 3"},
-    {"image": "assets/gearbolt/art-4.svg", "caption_ko": "아트 4", "caption_en": "Art 4"},
-    {"image": "assets/gearbolt/art-5.svg", "caption_ko": "아트 5", "caption_en": "Art 5"},
-    {"image": "assets/gearbolt/art-6.svg", "caption_ko": "아트 6", "caption_en": "Art 6"}
+    {
+      "image": "assets/gearbolt/shot-05.webp",
+      "caption_ko": "",
+      "caption_en": ""
+    },
+    {
+      "image": "assets/gearbolt/shot-03.webp",
+      "caption_ko": "",
+      "caption_en": ""
+    },
+    {
+      "image": "assets/gearbolt/shot-01.webp",
+      "caption_ko": "",
+      "caption_en": ""
+    },
+    {
+      "image": "assets/gearbolt/shot-02.webp",
+      "caption_ko": "",
+      "caption_en": ""
+    },
+    {
+      "image": "assets/gearbolt/shot-04.webp",
+      "caption_ko": "",
+      "caption_en": ""
+    },
+    {
+      "image": "assets/gearbolt/shot-06.webp",
+      "caption_ko": "",
+      "caption_en": ""
+    },
+    {
+      "image": "assets/gearbolt/shot-07.webp",
+      "caption_ko": "",
+      "caption_en": ""
+    }
   ],
-  "links": []
+  "links": [],
+  "nations_image": "assets/gearbolt/nations.webp",
+  "trailer": "assets/gearbolt/trailer.mp4",
+  "trailer_poster": "assets/gearbolt/trailer-poster.webp"
 }
