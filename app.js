@@ -58,7 +58,7 @@ function cards(ids) {
   return '<div class="grid">' + items.join('') + '</div>';
 }
 const homeConfig = {
-  sections: ['novel', 'art', 'animation'],
+  sections: ['novel', 'art', 'games', 'animation'],
   hero: {
     get image(){ return site.hero_image || 'assets/drop-forge.webp'; },
     get mobile(){ return site.hero_image_mobile || site.hero_image || 'assets/drop-forge-mobile.webp'; },
@@ -204,11 +204,14 @@ function bindHomeRails() {
   }
   unbindRails=()=>{controller.abort();cleanups.forEach(clean=>clean())};
 }
+function homeGames(){
+ return `<section class="frame home-collection home-games"><div class="sectionhead"><h2>Games</h2><div class="side"><a href="${url('games')}">${tr('전체 보기','View all')}</a></div></div><a class="home-game" href="${url('games','gearbolt')}"><div class="home-game-art">${media({video:gv.key_video, poster:gv.key_art})}</div><div class="home-game-copy"><strong>GEARBOLT</strong><span>${esc(pick(gv,'tagline'))}</span></div></a></section>`;
+}
 function homeAnimation(){
  return `<section class="frame home-collection home-animation"><a href="${url('animation')}"><div class="animation-copy"><h2>Animation</h2><span>${tr('제작 준비 중','In development')}</span></div><div class="animation-mark" aria-hidden="true">${brandMark}</div></a></section>`;
 }
 function home(){
- const sections={novel:homeNovel,art:homeArt,animation:homeAnimation};
+ const sections={novel:homeNovel,art:homeArt,games:homeGames,animation:homeAnimation};
  return '<section class="hero"><div class="hero-image"><picture><source media="(max-width: 720px)" srcset="'+homeConfig.hero.mobile+'"><img src="'+homeConfig.hero.image+'" alt="'+homeConfig.hero.alt[lang]+'" fetchpriority="high" draggable="false"></picture></div><div class="hero-register" aria-hidden="true"></div><div class="hero-copy"><div class="eyebrow"><span class="by-mark" aria-hidden="true"><i></i><i></i><i></i></span> BY JINN</div><h1><img class="hero-word" src="assets/geardrive-wordmark.png" alt="GEARDRIVE" width="1993" height="480"></h1><p class="tagline">'+tr('너는 스스로 도는 기어인가,<br>누군가의 기계에 맞물린 톱니인가.','Are you a gear that turns of its own accord,<br>or a cog in someone else’s machine?')+'</p><div class="hero-actions">'+homeConfig.hero.links.map((link,i)=>'<a class="'+(i?'quiet':'cta')+'" href="'+url(link.page,link.chapter)+'">'+link[lang]+'</a>').join('')+'</div></div><div class="hero-base"><a href="#home-sections" data-shelf><b class="scroll-line"></b><span class="meta">SCROLL</span></a></div></section><div id="home-sections">'+homeConfig.sections.map(key=>sections[key]()).join('')+'</div>';
 }
 const ids=Array.from({length:31},(_,i)=>i+1);
